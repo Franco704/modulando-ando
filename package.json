@@ -1,0 +1,1 @@
+{ "name": "modulando-ando", "private": true, "type": "module", "scripts": { "test": "node tests/calculos.test.js && node tests/contenido.test.js" } }

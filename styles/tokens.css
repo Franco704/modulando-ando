@@ -1,0 +1,81 @@
+/* Modulando Ando: papel de laboratorio lavanda y tinta índigo; los instrumentos son vidrio índigo profundo donde viven las trazas.
+   El color solo codifica información: uno por parcial (cobalto, frambuesa, verde; ámbar el final) y uno por papel en las gráficas
+   (señal, portadora, ruido, modulada, resultado). Red Hat en sus tres cortes: Display para títulos, Text para leer, Mono para bits y lecturas. */
+:root {
+  --fondo: #f3f2f8;
+  --superficie: #fdfcff;
+  --superficie-2: #e8e6f1;
+  --tinta: #1c1a30;
+  --tinta-2: #3c3956;
+  --tenue: #605c7a;
+  --linea: #d7d4e4;
+  --ok: #157552; --ok-suave: #ddf1e7;
+  --aviso: #8f5300; --aviso-suave: #f8ead2;
+  --error: #b9283a; --error-suave: #fbe3e6;
+  --codigo-fondo: #ebe9f3; --codigo-tinta: #1c1a30;
+  --sobre-acento: #fff;
+
+  /* Parciales */
+  --p1: #2450d6; --p1-suave: #e1e8fc;
+  --p2: #b0245e; --p2-suave: #f9e1eb;
+  --p3: #0b7559; --p3-suave: #d9f0e8;
+  --pf: #a05500; --pf-suave: #f7e8d3;
+  --acento: var(--p1); --acento-suave: var(--p1-suave); --acento-tinta: var(--p1);
+
+  /* Papeles de las gráficas sobre papel: señal, ruido, resultado, modulada, portadora, destacado */
+  --c-d: #2a5fe0; --c-s: #d8344a; --c-eq: #c77200; --c-cmg: #7442d8; --c-cfme: #7c7896; --c-x: #c22d78; --c-ctme: #0b8a86;
+  /* Vidrio del instrumento (igual en los dos temas) y sus trazas */
+  --glass: #17152c; --glass-2: #221f3f;
+  --glass-ink: #e4e2f7; --glass-muted: #a7a2cb; --glass-grid: rgba(176, 166, 255, .14);
+  --tr-1: #6fe0ff; --tr-2: #ffc15c; --tr-3: #ff8fa3; --tr-4: #bba8ff;
+
+  --f-titulo: 'Red Hat Display', system-ui, sans-serif;
+  --f-texto: 'Red Hat Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-ui: var(--f-texto);
+  --f-mono: 'Red Hat Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Escala 1.25 sobre 17 px */
+  --t--2: .72rem; --t--1: .85rem; --t-0: 1.0625rem; --t-1: 1.33rem; --t-2: 1.66rem; --t-3: 2.07rem; --t-4: clamp(2.1rem, 1.6rem + 2.6vw, 3rem); --t-5: clamp(2.6rem, 1.6rem + 5vw, 4.8rem);
+  --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem; --e-6: 2rem; --e-7: 3rem; --e-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px; --r-3: 18px;
+  --sombra: 0 1px 0 rgba(28, 26, 48, .04), 0 14px 30px -20px rgba(28, 26, 48, .45);
+  --barra: 56px;
+  --dock: 64px;
+  --lateral: 300px;
+  --medida: 68ch;
+  --margen: 16px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fondo: #121120; --superficie: #1a192c; --superficie-2: #252339; --tinta: #ecebf6; --tinta-2: #cac7de; --tenue: #9a96b6; --linea: #34314c;
+    --ok: #52c993; --ok-suave: #142a21; --aviso: #f1b552; --aviso-suave: #2e2413; --error: #ff7f8d; --error-suave: #36161d;
+    --codigo-fondo: #0d0c19; --codigo-tinta: #e2e0f1; --sobre-acento: #121120;
+    --p1: #8ea9ff; --p1-suave: #1d2550; --p2: #ff8ab8; --p2-suave: #3d1729; --p3: #52d6ad; --p3-suave: #10312a; --pf: #f4ae58; --pf-suave: #34250f;
+    --c-d: #86a7ff; --c-s: #ff7f8d; --c-eq: #ffb547; --c-cmg: #b69bff; --c-cfme: #9f9ab9; --c-x: #ff7fbd; --c-ctme: #46d3c8;
+    --glass: #0d0c1b; --glass-2: #181630;
+    --sombra: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 30px -18px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --fondo: #121120; --superficie: #1a192c; --superficie-2: #252339; --tinta: #ecebf6; --tinta-2: #cac7de; --tenue: #9a96b6; --linea: #34314c;
+  --ok: #52c993; --ok-suave: #142a21; --aviso: #f1b552; --aviso-suave: #2e2413; --error: #ff7f8d; --error-suave: #36161d;
+  --codigo-fondo: #0d0c19; --codigo-tinta: #e2e0f1; --sobre-acento: #121120;
+  --p1: #8ea9ff; --p1-suave: #1d2550; --p2: #ff8ab8; --p2-suave: #3d1729; --p3: #52d6ad; --p3-suave: #10312a; --pf: #f4ae58; --pf-suave: #34250f;
+  --c-d: #86a7ff; --c-s: #ff7f8d; --c-eq: #ffb547; --c-cmg: #b69bff; --c-cfme: #9f9ab9; --c-x: #ff7fbd; --c-ctme: #46d3c8;
+  --glass: #0d0c1b; --glass-2: #181630;
+  --sombra: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 30px -18px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+
+/* El acento sigue al parcial: el de la página (body) o el de cada bloque (data-u). --u es el color del bloque en las listas. */
+body[data-unit='p2'], [data-u='p2'] { --acento: var(--p2); --acento-suave: var(--p2-suave); --acento-tinta: var(--p2); }
+body[data-unit='p3'], [data-u='p3'] { --acento: var(--p3); --acento-suave: var(--p3-suave); --acento-tinta: var(--p3); }
+body[data-unit='final'], [data-u='final'] { --acento: var(--pf); --acento-suave: var(--pf-suave); --acento-tinta: var(--pf); }
+[data-u='p1'] { --acento: var(--p1); --acento-suave: var(--p1-suave); --acento-tinta: var(--p1); }
+[data-u] { --u: var(--acento); --u-suave: var(--acento-suave); }
+
+@media (min-width: 768px) { :root { --margen: 32px; --t-0: 1.09rem; } }
+@media (min-width: 1024px) { :root { --margen: 48px; } }

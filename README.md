@@ -2,15 +2,15 @@
 
 Guía de estudio de **Comunicación de Datos 2026 (UTN-FRT, Ingeniería en Sistemas de Información)**, armada con las guías de la cátedra (Ing. Carrasco, Ing. Such), los apuntes de cada unidad, los trabajos prácticos 1 a 9, los cuestionarios del campus y los parciales y finales de años anteriores. Separada por instancia de examen, cada una con su color:
 
-- **Primer parcial** (azul): Unidad 1 Sistemas de comunicación, Unidad 2 Análisis de señales, Unidad 3 Atenuación, distorsión y ruido.
-- **Segundo parcial** (violeta): Unidad 4 Teoría de la información, Unidad 5 Canales de comunicaciones, Unidad 6 Errores en la transmisión.
-- **Tercer parcial** (verde azulado): Unidad 7 Técnicas de transmisión, Unidad 8 Modulación y multiplexación, Unidad 9 Equipos de comunicación de datos (módem, xDSL y fibra).
+- **Primer parcial** (cobalto): Unidad 1 Sistemas de comunicación, Unidad 2 Análisis de señales, Unidad 3 Atenuación, distorsión y ruido.
+- **Segundo parcial** (frambuesa): Unidad 4 Teoría de la información, Unidad 5 Canales de comunicaciones, Unidad 6 Errores en la transmisión.
+- **Tercer parcial** (verde): Unidad 7 Técnicas de transmisión, Unidad 8 Modulación y multiplexación, Unidad 9 Equipos de comunicación de datos (módem, xDSL y fibra).
 - **Final** (ámbar): todas las unidades más la Unidad 10 (redes inalámbricas).
 
 Contenido:
 
 - **Parciales y finales resueltos** (`#/parciales`): 18 exámenes reales (parciales 2023 a 2025 en sus distintos temas y seis finales de 2019), 78 ítems resueltos con su teoría, ranking de lo que más se repite y qué unidades pesan más. Cada afirmación de verdadero o falso queda además como pregunta en su lección, marcada “tomada en parcial”.
-- **Videos de resumen** (`#/videos`): un video corto por lección (`videos/<id>.mp4`), separados por parcial y de corrido, con enlace a cada lección; cada lección tiene también el suyo arriba. El test falla si una lección no tiene video.
+- **Videos de resumen** (`#/videos`): un video corto por lección (`videos/<id>.mp4`), separados por parcial y de corrido, con enlace a cada lección; cada lección tiene también el suyo arriba. El test falla si una lección no tiene video (o `video: false`).
 - **Teoría a fondo** para lo que toman los parciales y no estaba en las guías: qué espectro sale de cada señal (serie, transformada, sinc, 1/T y 1/p), teorema de codificación de fuente, códigos prefijo e información mutua, y detección contra corrección (distancia mínima, FEC, ARQ, repetición).
 - **Unidad 9** completa, desde el apunte de la cátedra, sus cinco lecturas (banda ancha, ADSL, redes ópticas, MODEM y redes PON), el TP 9 y su cuestionario: módem DTE/DCE y normas V (FSK a TCM, V.90/V.92), interfaz RS-232/V.24 y módem nulo, xDSL, ADSL, splitter, DSLAM, VDSL/VDSL2, DMT con bitswapping y Reed-Solomon, FTTx, PON y presupuesto óptico, y las tecnologías PON de APON a NG-PON2 con la capa física de GPON.
 - **Tercer parcial 2025 resuelto paso a paso** (temas 1, 2, 3 y la otra versión del tema 3), con el criterio de la cátedra: datos y lo que piden, pasos numerados, “cómo queda escrito en el parcial” y los “ojo” de cada ejercicio (TDM, NRZ + 8PSK/8QAM, constelaciones, diagramas de tiempo, descarga y los V o F). La lección **Cómo resolver el tercer parcial** junta el método y los laboratorios para practicar cada tipo de ejercicio, y la de jerarquías suma el cuadro de la trama E1.
@@ -24,32 +24,42 @@ Contenido:
 
 Sitio en GitHub Pages: [franco704.github.io/modulando-ando](https://franco704.github.io/modulando-ando/)
 
-No necesita instalación: es HTML, CSS y JavaScript. Abrí `index.html`. El progreso se guarda en el navegador.
+No necesita instalación ni compilación: es HTML, CSS y JavaScript con módulos ES. Como los navegadores no cargan módulos desde `file://`, para verla en tu compu levantá un servidor estático en la carpeta (por ejemplo `python3 -m http.server`) y abrí `http://localhost:8000`. El progreso se guarda en el navegador (claves `ma-*`, las mismas de siempre).
 
-Pruebas: `node tests/cx.test.js` (cálculos contra los ejemplos de la guía, los TP y el tercer parcial) y `node tests/content.test.js` (estructura del contenido; también verifica que cada pregunta abierta acepte su propia respuesta y que cada ítem de parcial tenga su resolución).
+Pruebas: `npm test` corre `node tests/calculos.test.js` (los cálculos contra los ejemplos de la guía, los TP y el tercer parcial) y `node tests/contenido.test.js` (estructura del contenido, que cada pregunta abierta acepte su propia respuesta, que cada ítem de parcial tenga su resolución y que cada lección tenga su video).
 
 ## Cómo está organizado
 
-Las carpetas dicen qué hace la guía (arquitectura “screaming”); cada una trae su JavaScript y su CSS:
+La estructura cuenta de qué trata la materia (arquitectura *screaming*):
 
-- `nucleo/`: el espacio `GUIDE` con las unidades, módulos y ayudantes de contenido (`guia.js`), el estado y el router con registro de pantallas (`app.js`, cada vista se registra con `A.page(coincide, mostrar)`), el arranque y los estilos comunes (`estilos/`: tokens, base y marco).
-- `unidades/`: la teoría de cada unidad (`u01-…` a `u10-…`) y el cierre del tercer parcial (`u08b-tercer-parcial.js`).
-- `laboratorios/`: el motor, los controles compartidos, los cálculos (`calculos.js`, los mismos que usan soluciones y pruebas) y un archivo por tema.
-- `lecciones/`: la lección, el índice lateral y la pantalla de entrada de cada módulo.
-- `practica/`: cuestionarios, preguntas abiertas, repaso y simulacros.
-- `parciales/`: los exámenes reales (`examenes.js`), el tercer parcial 2025 paso a paso (`tercer-parcial.js`) y su vista.
-- `portada/`, `formulas/`, `graficas/`, `videos/`: cada pantalla con lo suyo (los videos `.mp4` viven en `videos/`).
+```
+index.html              armazón: barra, índice, dock inferior en móvil
+src/main.js             raíz de composición: rutas por hash (#/<lección>, #/quiz/<unidad>, #/simulacro/<parcial>, #/parciales, …) y vistas
+src/temario/            lecciones por parcial (primer-parcial/, segundo-parcial/, tercer-parcial/, final/; un archivo por unidad),
+                        catálogo de parciales y unidades, ayudantes de redacción (tablas, gráficas, desarrollos paso a paso) e índice
+src/calculos/           los cálculos de la materia, puros y probados: dB, ruido, Huffman, Shannon, CRC, Hamming, códigos de línea, modulaciones, TDM
+src/examenes/           parciales y finales reales (suman ejercicios y preguntas a las lecciones) y el tercer parcial 2025 paso a paso
+src/laboratorios/       controles compartidos, un archivo por tema e índice que los monta
+src/estudio/            progreso, opción múltiple, abiertas, fórmulas y otras guías
+src/vistas/             inicio, lección, cuestionarios (módulo, simulacro, repaso, abiertas) y recursos (parciales, fórmulas, gráficas, videos)
+src/animaciones/        pantalla de entrada a cada unidad y glifo de cada lección
+src/ui/ src/nucleo/     armazón e íconos; DOM, almacenamiento, formato y rutas
+styles/                 tokens, base, armazón, contenido, estudio, laboratorios, vistas y animaciones
+videos/                 un .mp4 por lección
+```
 
-El orden de carga está en `index.html`: núcleo, laboratorios, contenido y después las vistas. Una lección sin video declara `video: false`.
+El diseño es *mobile-first*: en el celular todo se alcanza desde el dock inferior (Inicio, Índice, Parciales, Simulacro, Repasar) y el cajón, con el buscador, todas las herramientas y el índice completo; desde 1024 px el índice queda fijo y las herramientas pasan a la barra superior, y desde 1280 px aparece el riel con las secciones de la lección. La portada abre con una palabra real modulada en vivo (ASCII, símbolos, portadora y constelación calculados con `src/calculos/`). Tipografía Red Hat (Display, Text y Mono); el color solo marca el parcial y el papel de cada traza.
 
 ## Cargar una unidad o una lección
 
-1. Crear `unidades/uNN-<tema>.js` con el mismo formato que los demás (`LESSONS.push({ id, module, … })`) y sumarlo a `index.html` en el bloque de contenido.
-2. Si es un módulo nuevo, completar `MODULES` en `nucleo/guia.js`; opcional: fórmulas en `formulas/formulas.js` y la pantalla de entrada en `lecciones/entrada.js` (`PIPES`, `TRAPS`, `GLYPHS`).
+1. Crear `src/temario/<parcial>/<tema>.js` con el mismo formato que los demás (`LESSONS.push({ id, module, … })` y `export default LESSONS`) e importarlo en orden en `src/temario/lecciones.js`.
+2. Si es un módulo nuevo, completar `MODULOS` en `src/temario/catalogo.js`; opcional: fórmulas en `src/estudio/formulas.js` y la pantalla de entrada en `src/animaciones/entrada.js` (`PIPES`, `TRAPS`, `GLYPHS`).
+
+Los ids de las lecciones y el orden de sus preguntas son los que guardan el progreso: agregar al final, nunca reordenar.
 
 ## Cargar un parcial nuevo
 
-En `parciales/examenes.js`: sumar el examen a `EXAMS` (`id`, `unit`, `short`, `title`, `sub`, `items`) y, para cada ítem, un ejercicio con `exam: ['<id>#<ítem>']` en la lección que corresponda (o `vf(...)` si es de verdadero o falso). El test falla si un ítem queda sin resolver.
+En `src/examenes/parciales-reales.js`: sumar el examen a `EXAMS` (`id`, `unit`, `short`, `title`, `sub`, `items`) y, para cada ítem, un ejercicio con `exam: ['<id>#<ítem>']` en la lección que corresponda (o `vf(...)` si es de verdadero o falso). El test falla si un ítem queda sin resolver.
 
 Criterio: donde la foto de un parcial muestra una marca del alumno que contradice la teoría de la cátedra, la resolución sigue la teoría y lo aclara.
 

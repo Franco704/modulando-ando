@@ -1,0 +1,280 @@
+/* Contenido de las lecciones: tablas, notas, definiciones, figuras, fórmulas, gráficas, diagramas, ondas y constelaciones;
+   después, la lección, los ejercicios con su desarrollo paso a paso, la bibliografía y la navegación. */
+.mono { font-family: var(--f-mono); font-size: .9em; overflow-wrap: anywhere; }
+.muted-s { color: var(--tenue); font-size: .86rem; }
+/* Control segmentado: botones excluyentes con aria-pressed */
+.toggle { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 11px; background: var(--superficie-2); margin-bottom: 10px; max-width: 100%; }
+.toggle button, .toggle .btn { font: 600 .86rem var(--f-ui); padding: 6px 14px; border-radius: 8px; border: 0; background: transparent; color: var(--tinta-2); cursor: pointer; text-decoration: none; }
+.toggle button:hover { color: var(--tinta); }
+.toggle button[aria-pressed="true"], .toggle .btn[aria-pressed="true"] { background: var(--superficie); color: var(--acento-tinta); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 0 0 1px var(--linea); }
+
+/* ---------- Tablas, notas, definiciones, figuras ---------- */
+.table-wrap { overflow-x: auto; margin: 0 0 1.5em; border: 1px solid var(--linea); border-radius: var(--r-2); background: var(--superficie); scrollbar-width: thin; }
+table { border-collapse: collapse; width: 100%; font: 400 .93rem/1.5 var(--f-ui); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--linea); }
+th { font-weight: 700; background: var(--superficie-2); color: var(--tinta); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.note { font-family: var(--f-ui); font-size: .97rem; line-height: 1.6; margin: 0 0 1.5em; padding: 14px 18px; border-radius: var(--r-2); background: var(--superficie); border: 1px solid var(--linea); border-left: 3px solid var(--tenue); }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note.tip { border-left-color: var(--ok); }
+.note.warn { background: var(--aviso-suave); border-color: transparent; border-left-color: var(--aviso); }
+.note.exam { background: var(--acento-suave); border-color: transparent; border-left-color: var(--acento); }
+.note.exam::before { content: 'Para el parcial'; display: block; font-weight: 700; color: var(--acento-tinta); font-size: .85rem; margin-bottom: 4px; }
+.def { margin: 1.6em 0; padding: 0 0 0 20px; border-left: 2px solid var(--acento); }
+.def figcaption { font: 700 .92rem var(--f-ui); color: var(--acento-tinta); margin-bottom: 4px; }
+.def blockquote { margin: 0; }
+.def blockquote p { font-size: 1.13rem; line-height: 1.6; font-style: italic; color: var(--tinta); margin: 0; }
+.def-src { font: 400 .84rem var(--f-ui); color: var(--tenue); margin: 6px 0 0 !important; }
+.fig { margin: 1.6em 0; padding: 18px; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--r-2); overflow-x: auto; }
+.fig > figcaption { font: 400 .86rem/1.5 var(--f-ui); color: var(--tenue); margin-top: 12px; }
+.fig svg { display: block; margin: 0 auto; height: auto; font-family: var(--f-ui); }
+.fig svg text { fill: var(--tinta); }
+.fig svg .muted { fill: var(--tenue); }
+.fig svg .box { fill: var(--superficie-2); stroke: var(--linea); }
+.fig svg .box-a { fill: var(--acento-suave); stroke: var(--acento); }
+.fig svg .stroke { stroke: var(--tenue); fill: none; }
+.fig svg .stroke-a { stroke: var(--acento); fill: none; }
+.fig svg .fill-a { fill: var(--acento); }
+.fig svg .t-b { font: 700 18px var(--f-texto); fill: var(--acento-tinta); }
+.fig-c { display: flex; justify-content: center; }
+.flow { list-style: none; padding: 0 !important; margin: 0 0 1.5em !important; display: flex; flex-wrap: wrap; gap: 8px 0; font: 500 .9rem/1.35 var(--f-ui); counter-reset: f; }
+.flow li { counter-increment: f; display: flex; align-items: center; margin: 0; max-width: none; }
+.flow li::before { content: counter(f); display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-size: .72rem; font-weight: 700; flex: none; }
+.flow li:not(:last-child)::after { content: ''; width: 22px; height: 1px; background: var(--tenue); margin: 0 10px; }
+/* Pasos numerados (desarrollos y lecturas de los laboratorios) */
+.steps { list-style: none; counter-reset: st; padding: 0 !important; margin: 0 0 10px !important; display: grid; gap: 6px; font: 400 .95rem/1.55 var(--f-ui); }
+.steps li { counter-increment: st; position: relative; padding-left: 34px; margin: 0; max-width: none; min-height: 24px; }
+.steps li::before { content: counter(st); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--acento); color: var(--acento-tinta); font: 700 .74rem var(--f-ui); }
+
+/* ---------- Fórmulas ---------- */
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.25; margin: 0 .15em; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .3em .05em; }
+.frac > span:last-child { padding: .05em .3em 0; }
+.eq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 1.2em 0 1.4em; padding: 14px 18px; border-radius: var(--r-2);
+  background: var(--superficie); border: 1px solid var(--linea); border-left: 4px solid var(--acento); font: 500 1.08rem/1.6 var(--f-texto); overflow-x: auto; }
+.eq-l { font: 700 .82rem var(--f-ui); color: var(--acento-tinta); }
+.eq-m { max-width: 100%; }
+
+/* ---------- Gráficas (plot de guia.js) ---------- */
+.plot { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; font-family: var(--f-ui); overflow: visible; }
+.fig .plot { max-width: 520px; }
+.pl-axis { stroke: var(--tinta-2); stroke-width: 1.6; }
+.pl-arrowhead { fill: var(--tinta-2); }
+.pl-axl { font: 700 13px var(--f-ui); fill: var(--tinta); }
+.pl-tick { font: 600 11px var(--f-ui); fill: var(--tenue); }
+.plot text.pl-tick { stroke: none; }
+.pl-guide { fill: none; stroke: var(--tenue); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .8; }
+.pl-line { stroke: var(--tenue); stroke-width: 2; }
+.pl-curve { fill: none; stroke: var(--tinta-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-ghost { opacity: .32; stroke-dasharray: 6 5; stroke-width: 2.2; }
+.pl-ghost-t { opacity: .5; }
+.pl-dash { stroke-dasharray: 6 5; stroke-width: 1.8; }
+.pl-lbl { font: 700 12.5px var(--f-ui); fill: var(--tinta-2); paint-order: stroke; stroke: var(--superficie); stroke-width: 3px; stroke-linejoin: round; }
+.pl-alab { font-size: 11.5px; }
+.pl-pt { fill: var(--tinta-2); stroke: var(--superficie); stroke-width: 2; }
+.pl-area { fill: var(--tinta-2); opacity: .12; stroke: none; }
+.pl-arrow { stroke: var(--tinta-2); stroke-width: 2.2; }
+.pl-seg { stroke: var(--tinta-2); stroke-width: 2.4; stroke-linecap: round; }
+.pl-seg.bar { stroke-width: 7; stroke-linecap: butt; }
+.pl-seg.stem { stroke-width: 4; stroke-linecap: butt; }
+.pl-faint { opacity: .45; }
+.pl-off { opacity: .4; stroke-dasharray: 5 5; }
+/* Un color fijo por papel: señal, portadora, ruido, modulada, resultado, pasa y no pasa */
+.plot .c-sig, .plot .c-f, .plot .c-d { stroke: var(--c-d); } .plot text.c-sig, .plot circle.c-sig, .plot text.c-f, .plot circle.c-f { fill: var(--c-d); }
+.plot .c-car { stroke: var(--c-cfme); } .plot text.c-car, .plot circle.c-car { fill: var(--c-cfme); }
+.plot .c-noise, .plot .c-s:not(text):not(circle) { stroke: var(--c-s); } .plot text.c-noise, .plot circle.c-noise, .plot text.c-s, .plot circle.c-s { fill: var(--c-s); }
+.plot .c-mod { stroke: var(--c-cmg); } .plot text.c-mod, .plot circle.c-mod { fill: var(--c-cmg); }
+.plot .c-res, .plot .c-root, .plot .c-eq { stroke: var(--c-eq); } .plot text.c-res, .plot circle.c-res, .plot text.c-root, .plot circle.c-root, .plot circle.c-eq { fill: var(--c-eq); }
+.plot .c-pass, .plot .c-ok { stroke: var(--ok); } .plot text.c-pass, .plot circle.c-pass, .plot circle.c-ok, .plot text.c-ok { fill: var(--ok); }
+.plot .c-stop { stroke: var(--error); } .plot text.c-stop, .plot circle.c-stop, .plot circle.c-err, .plot text.c-err { fill: var(--error); }
+.plot circle.c-warn, .plot text.c-warn { fill: var(--aviso); }
+.plot .c-x { stroke: var(--c-x); } .plot circle.c-x { fill: var(--c-x); }
+.plot .c-tan { stroke: var(--tenue); } .plot text.c-tan, .plot circle.c-tan { fill: var(--tenue); }
+.plot .c-unit, .plot circle.c-unit, .plot text.c-unit { fill: var(--ok); }
+.pl-seg.c-sig { stroke: var(--c-d); } .pl-seg.c-res { stroke: var(--c-eq); } .pl-seg.c-pass { stroke: var(--ok); } .pl-seg.c-stop { stroke: var(--error); opacity: .55; } .pl-seg.c-mod { stroke: var(--c-cmg); } .pl-seg.c-noise { stroke: var(--c-s); }
+.pl-area.a-sig, .pl-area.a-f, .pl-area.a-d { fill: var(--c-d); opacity: .14; } .pl-area.a-res { fill: var(--c-eq); opacity: .22; } .pl-area.a-mod { fill: var(--c-cmg); opacity: .16; }
+.pl-area.a-ok { fill: var(--ok); opacity: .22; } .pl-area.a-bad { fill: var(--error); opacity: .2; } .pl-area.a-warn { fill: var(--aviso); opacity: .28; }
+.plot text.a-ok { fill: var(--ok); } .plot text.a-bad { fill: var(--error); } .plot text.a-warn { fill: var(--aviso); }
+/* Primera vista: las curvas se dibujan y los puntos aparecen */
+.pl-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: plDraw 1.1s cubic-bezier(.5, .1, .25, 1) .1s forwards; }
+.pl-pop { transform-box: fill-box; transform-origin: center; animation: plPop .45s cubic-bezier(.2, .9, .3, 1.5) 1s both; }
+.pl-fade { animation: plFade .6s ease .9s both; }
+@keyframes plDraw { to { stroke-dashoffset: 0; } }
+@keyframes plPop { from { transform: scale(0); } }
+@keyframes plFade { from { opacity: 0; } }
+
+/* ---------- Diagramas de bloques (dg) ---------- */
+.dg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; font-family: var(--f-ui); }
+.dg .b { fill: var(--superficie); stroke: var(--tinta-2); stroke-width: 1.6; }
+.dg .b.acc { fill: var(--acento-suave); stroke: var(--acento); }
+.dg .b.n { fill: var(--error-suave); stroke: var(--error); }
+.dg .b.ok { fill: var(--ok-suave); stroke: var(--ok); }
+.dg .b.w { fill: var(--aviso-suave); stroke: var(--aviso); }
+.dg .t { font: 600 12.5px var(--f-ui); fill: var(--tinta); text-anchor: middle; dominant-baseline: middle; }
+.dg .ts { font: 500 10.5px var(--f-ui); fill: var(--tenue); text-anchor: middle; dominant-baseline: middle; }
+.dg .tl { text-anchor: start; }
+.dg .ln { stroke: var(--tinta-2); stroke-width: 1.8; fill: none; }
+.dg .ln.d { stroke-dasharray: 5 4; }
+.dg .ln.acc { stroke: var(--acento); }
+.dg .ln.n { stroke: var(--error); }
+.dg .ah { fill: var(--tinta-2); }
+.dg .dot { fill: var(--c-eq); }
+.dg .dot.n { fill: var(--error); }
+@media (prefers-reduced-motion: no-preference) {
+  .dg .mv { animation: dgMove var(--dur, 3.2s) linear infinite; animation-delay: var(--dl, 0s); }
+  .dg .pulse { animation: dgPulse 1.6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .dg .mv { display: none; } }
+@keyframes dgMove { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes dgPulse { 50% { opacity: .35; } }
+
+/* ---------- Ondas: códigos de línea (wave) y símbolos modulados (swave) ---------- */
+.wave-wrap { overflow-x: auto; scrollbar-width: thin; max-width: 100%; }
+.wave { display: block; min-width: 520px; width: 100%; height: auto; font-family: var(--f-mono); }
+.wave .grid { stroke: var(--linea); stroke-width: 1; }
+.wave .zero { stroke: var(--tenue); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.wave .sig { fill: none; stroke: var(--c-d); stroke-width: 2.6; stroke-linejoin: round; }
+.wave .sig.alt { stroke: var(--c-cmg); }
+.wave .bit { font: 700 12px var(--f-mono); fill: var(--tinta-2); text-anchor: middle; }
+.wave .bit.hl { fill: var(--c-eq); }
+.wave .lv { font: 600 10px var(--f-mono); fill: var(--tenue); text-anchor: end; }
+.wave .sub { fill: var(--c-eq); opacity: .16; }
+.wave .vio { font: 700 10px var(--f-mono); fill: var(--error); text-anchor: middle; }
+.swave { display: block; width: 100%; min-width: min(100%, 420px); height: auto; font-family: var(--f-mono); }
+.swave .sw-grid { stroke: var(--linea); stroke-dasharray: 3 4; }
+.swave .sw-zero { stroke: var(--tenue); stroke-width: 1; opacity: .7; }
+.swave .sw-sig { fill: none; stroke: var(--c-d); stroke-width: 2.4; stroke-linejoin: round; }
+.swave .sw-top { font: 700 11px var(--f-mono); fill: var(--tinta-2); text-anchor: middle; }
+.swave .sw-bot { font: 600 10.5px var(--f-ui); fill: var(--tenue); text-anchor: middle; }
+.swave .sw-hit { fill: transparent; }
+.swave .sw-sym[data-i] { cursor: pointer; }
+.swave .sw-sym:hover .sw-hit { fill: var(--linea); opacity: .35; }
+.swave .sw-sym.on .sw-hit { fill: var(--c-eq); opacity: .18; }
+.swave .sw-sym.on .sw-top { fill: var(--c-eq); }
+/* Plano I/Q */
+.cplane { display: block; width: 100%; max-width: 260px; height: auto; font-family: var(--f-mono); }
+.cplane .cp-ax { stroke: var(--tenue); stroke-width: 1.2; }
+.cplane .cp-axl { font: 700 12px var(--f-ui); fill: var(--tenue); }
+.cplane .cp-ring { fill: none; stroke: var(--linea); stroke-dasharray: 4 4; stroke-width: 1.2; }
+.cplane .cp-pt circle { fill: var(--c-d); stroke: var(--superficie); stroke-width: 2; transition: r .2s; }
+.cplane .cp-pt text { font: 700 10.5px var(--f-mono); fill: var(--tinta-2); text-anchor: middle; paint-order: stroke; stroke: var(--superficie); stroke-width: 3px; }
+.cplane .cp-pt.on circle { fill: var(--c-eq); }
+.cplane .cp-pt.on text { fill: var(--c-eq); }
+
+
+.lesson { max-width: 46rem; margin: 0 auto; }
+.crumb { font: 500 .88rem/1.5 var(--f-ui); color: var(--tenue); margin: 0 0 10px; overflow-wrap: anywhere; }
+.crumb a { color: inherit; }
+.lesson h1, .home h1 { font-family: var(--f-titulo); font-weight: 750; font-size: clamp(2rem, 1.4rem + 2.4vw, 2.9rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 16px; text-wrap: balance; font-variation-settings: 'opsz' 96; }
+.lesson h2 { font-family: var(--f-titulo); font-weight: 700; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.02em; margin: 2.4em 0 .6em; text-wrap: balance; }
+.lesson h3 { font-family: var(--f-titulo); font-weight: 700; font-size: 1.16rem; line-height: 1.35; margin: 1.9em 0 .5em; letter-spacing: -.01em; }
+.lesson h4 { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; margin: 1.5em 0 .4em; }
+.lesson p, .lesson li { max-width: 68ch; }
+.lesson p { margin: 0 0 1em; }
+.lesson ul, .lesson ol { padding-left: 1.3em; margin: 0 0 1.1em; }
+.lesson li { margin: .3em 0; }
+.lesson li::marker { color: var(--tenue); }
+.tldr { font-size: 1.18rem; line-height: 1.62; color: var(--tinta-2); margin: 0 0 24px; }
+.goals { font-family: var(--f-ui); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 14px 0 6px; margin: 0 0 8px; }
+.goals p { font-weight: 700; font-size: .95rem; margin: 0 0 6px; }
+.goals ul { margin: 0 0 8px; padding-left: 1.2em; font-size: .97rem; line-height: 1.55; }
+.body > :first-child { margin-top: 1.6em; }
+.unit-tag { display: inline-block; font: 700 .76rem/1 var(--f-ui); padding: 5px 10px; border-radius: 99px; background: var(--u, var(--acento)); color: var(--sobre-acento); margin-right: 10px; vertical-align: .2em; }
+.unit-tag.sm { font-size: .7rem; padding: 3px 8px; margin-right: 4px; vertical-align: .1em; background: var(--acento); }
+.mod-n { display: inline-block; margin-right: .7em; font: 700 .78rem var(--f-ui); color: var(--u, var(--acento-tinta)); }
+.lesson-video { margin: 0 0 32px; font-family: var(--f-ui); }
+.lesson-video summary { cursor: pointer; font-weight: 700; color: var(--acento-tinta); width: fit-content; }
+.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-2); margin: 12px 0 8px; }
+.sec-lede { font: 400 .97rem var(--f-ui); color: var(--tenue); }
+
+/* ---------- Ejercicios ---------- */
+.exercise { margin: 0 0 20px; padding: 20px 22px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; }
+.exercise.official { border-left: 4px solid var(--acento); }
+.exercise.parcial { border-left: 4px solid var(--c-x); }
+.ex-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font: 700 .82rem var(--f-ui); }
+.ex-tag { color: var(--acento-tinta); }
+.ex-tag.px { color: var(--c-x); }
+.ex-level { color: var(--tenue); padding: 2px 8px; border: 1px solid var(--linea); border-radius: 99px; font-weight: 500; }
+.ex-exams { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.ex-exams .chip { font-weight: 500; }
+.exercise h3 { margin: 8px 0 10px !important; }
+.ex-prompt { font-size: 1rem; }
+.ex-prompt > :last-child { margin-bottom: 0; }
+details.hint, details.solution { margin-top: 14px; font-family: var(--f-ui); }
+details.hint > summary, details.solution > summary { cursor: pointer; font-weight: 700; font-size: .93rem; color: var(--acento-tinta); width: fit-content; padding: 4px 0; }
+details.solution[open] > summary { margin-bottom: 4px; }
+details.hint ul { margin: 8px 0 0; font-size: .95rem; }
+.sol-body { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.sol-explain { font-family: var(--f-texto); }
+.sol-explain table { font-size: .88rem; }
+.vf { font-weight: 700; } .vf.v { color: var(--ok); } .vf.f { color: var(--error); }
+
+/* ---------- Desarrollo paso a paso (dev en guia.js) ---------- */
+.dev { font-family: var(--f-texto); }
+.dev-k { font: 700 .86rem var(--f-ui) !important; color: var(--acento-tinta); margin: 0 0 4px !important; }
+.dev-dp { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.dev-dp > div { padding: 10px 14px; border-radius: 10px; background: var(--superficie-2); }
+.dev-dp ul { margin: 0 !important; padding-left: 1.1em !important; font: 400 .93rem/1.5 var(--f-ui); }
+.dev-antes { font-size: .98rem; color: var(--tinta-2); }
+.dev-h { font-family: var(--f-titulo) !important; font-size: 1.05rem !important; margin: 1.6em 0 .6em !important; color: var(--tinta); }
+.dev-steps { list-style: none; padding: 0 !important; margin: 0 0 1em !important; position: relative; }
+.dev-steps > li { position: relative; padding: 0 0 12px 40px; margin: 0; max-width: none; }
+.dev-steps > li::before { content: counter(list-item); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font: 700 .78rem var(--f-ui); }
+.dev-steps > li:not(:last-child)::after { content: ''; position: absolute; left: 12.5px; top: 30px; bottom: 2px; width: 1px; background: var(--linea); }
+.dev-st { font: 700 .95rem var(--f-ui) !important; margin: 2px 0 4px !important; }
+.dev-steps > li > p:not(.dev-st) { margin: 0 0 .5em; }
+.dev-steps .table-wrap, .dev-steps .fig { margin: .6em 0; }
+/* Lo que se escribe en el parcial: sobre hoja cuadriculada */
+.dev-final {
+  margin: 1.2em 0; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--linea); border-left: 4px solid var(--ok);
+  background-color: var(--superficie);
+  background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 18px 18px; background-position: -1px -1px;
+}
+.dev-final .dev-k { color: var(--ok); }
+.dev-final p { margin: 0; font: 500 1rem/1.7 var(--f-texto); background: color-mix(in srgb, var(--superficie) 82%, transparent); }
+.dev .note { margin: 0 0 .8em; }
+
+/* Constelaciones de la cátedra lado a lado */
+.ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 1em 0 1.6em; }
+.ct { margin: 0; padding: 12px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--linea); }
+.ct figcaption { font: 500 .82rem/1.4 var(--f-ui); color: var(--tinta-2); margin-top: 6px; text-align: center; }
+
+/* ---------- Bibliografía y cierre ---------- */
+.source { border: 1px solid var(--linea); border-radius: var(--r-2); background: var(--superficie); margin-bottom: 10px; font-family: var(--f-ui); }
+.source > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; font-weight: 600; font-size: .95rem; }
+.source > summary::-webkit-details-marker { display: none; }
+.source .host { color: var(--tenue); font-weight: 400; font-size: .84rem; text-align: right; }
+.source-body { padding: 0 16px 12px; font-size: .94rem; line-height: 1.55; }
+.source-body ul { padding-left: 1.2em; }
+.done-row { margin: 56px 0 18px; display: flex; gap: 12px; align-items: center; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: var(--f-ui); }
+.pager a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--linea); border-radius: var(--r-2); background: var(--superficie); text-decoration: none; color: var(--tinta); }
+.pager a:hover { border-color: var(--acento); }
+.pager small { color: var(--tenue); font-size: .8rem; }
+.pager strong { font-weight: 650; font-size: .97rem; line-height: 1.35; }
+.pager .next { text-align: right; grid-column: 2; }
+.q-link { font: 400 .88rem var(--f-ui); }
+
+@media (max-width: 720px) {
+  body { font-size: 1.02rem; }
+  .lesson h2 { font-size: 1.42rem; }
+  .tldr { font-size: 1.08rem; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+  .exercise { padding: 16px 14px; }
+  .dev-steps > li { padding-left: 34px; }
+  th, td { padding: 8px 10px; }
+}
+
+/* ---------- Cabecera de la lección: parcial, unidad, título y glifo ---------- */
+.lesson-head { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lesson-head .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.chip-parcial { display: inline-block; padding: 2px 10px; border-radius: 99px; font: 600 .76rem/1.6 var(--f-ui); background: var(--acento); color: var(--sobre-acento); }
+.lesson-pos { margin: 0 0 var(--e-5); font: 500 .86rem var(--f-ui); color: var(--tenue); }
+.lesson-head .lesson-glyph { display: none; }
+@media (min-width: 720px) {
+  .lesson-head { grid-template-columns: minmax(0, 1fr) 150px; column-gap: var(--e-5); }
+  .lesson-head .crumb, .lesson-head h1, .lesson-pos { grid-column: 1; }
+  .lesson-head .lesson-glyph { display: block; grid-column: 2; grid-row: 1 / span 3; float: none; margin: 0; align-self: center; }
+}
