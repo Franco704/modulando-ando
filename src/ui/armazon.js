@@ -20,6 +20,7 @@ const HERRAMIENTAS = [
   ['#/abiertas', 'Abiertas', 'abiertas'],
   ['#/graficas', 'Gráficas', 'graficas'],
   ['#/formulas', 'Fórmulas', 'formulas'],
+  ['#/apuntes', 'Apuntes', 'apuntes'],
   ['#/simulacro', 'Simulacro', 'simulacro'],
   ['#/repaso', 'Repasar', 'repasar'],
 ];

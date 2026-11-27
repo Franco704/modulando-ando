@@ -120,6 +120,7 @@ export function vistaInicio(main) {
             ['#/abiertas', 'abiertas', 'Preguntas abiertas', 'Cálculos con unidades, teóricas por conceptos y cadenas de bits.'],
             ['#/graficas', 'graficas', 'Taller de gráficas', 'Los laboratorios que dibujan: espectros, enlaces, códigos y constelaciones.'],
             ['#/formulas', 'formulas', 'Fórmulas', 'Todo lo que hay que saber calcular, parcial por parcial.'],
+            ['#/apuntes', 'apuntes', 'Apuntes de compañeros', 'Resúmenes en PDF de Malena Musumeci.'],
             ['#/repaso', 'repasar', 'Repasar', 'Las preguntas que fallaste, hasta que las aciertes.'],
           ].map(([h, i, t, d]) => `<li><a href="${h}">${icono(i, 22)}<span><b>${t}</b>${d}</span></a></li>`).join('')}
         </ul>

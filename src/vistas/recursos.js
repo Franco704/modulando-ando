@@ -1,8 +1,9 @@
-// Recursos para el parcial: parciales reales resueltos, hoja de fórmulas, taller de gráficas y videos de resumen.
+// Recursos para el parcial: parciales reales resueltos, hoja de fórmulas, taller de gráficas, videos de resumen y apuntes de compañeros.
 import { $, irA } from '../nucleo/dom.js';
 import { PARCIALES, MODULOS, LECCIONES, EXAMENES, EJERCICIOS, FORMULAS, examenPorId, modulo, leccionesDe } from '../temario/indice.js';
 import { montarLaboratorio, DE_GRAFICAS } from '../laboratorios/indice.js';
 import { ejercicios } from './leccion.js';
+import { icono } from '../ui/iconos.js';
 
 const titulo = (u) => `<h2>${u.title}<span>${u.name}</span></h2>`;
 const saltos = (prefijo, lista) => `<nav class="filtro" aria-label="Ir a un parcial">${lista.map((u) => `<a class="btn sm" href="#${prefijo}-${u.id}" data-salto data-u="${u.id}">${u.title}</a>`).join('')}</nav>`;
@@ -107,4 +108,20 @@ export function vistaVideos(main, desde) {
   botones.forEach((b) => b.addEventListener('click', () => { reproducir(+b.dataset.i, true); video.scrollIntoView({ block: 'nearest' }); }));
   video.addEventListener('ended', () => { if ($('.vid-auto input', main).checked && cur < VIDEOS.length - 1) reproducir(cur + 1, true); });
   reproducir(cur, false);
+}
+
+// Apuntes en PDF que compartieron otros estudiantes (se sirven tal cual desde apuntes/)
+const APUNTES = [
+  ['apuntes/malena-musumeci-resumen-primer-parcial.pdf', 'Resumen: primer parcial', '10 páginas. Modelo de comunicación, tipos de red (PAN, LAN, MAN, WAN), topologías, modelos OSI y TCP/IP capa por capa.', '0,7 MB'],
+  ['apuntes/malena-musumeci-resumen-segundo-parcial.pdf', 'Resumen: segundo parcial', '9 páginas. Teoría de la información: fuentes, medida de la información, codificación y capacidad del canal.', '1,2 MB'],
+];
+
+export function vistaApuntes(main) {
+  document.title = 'Apuntes, Modulando Ando';
+  main.innerHTML = `
+    <article class="lesson apuntes">
+      <h1>Apuntes de compañeros</h1>
+      <p class="tldr">Los resúmenes que armó <b>Malena Musumeci</b> cursando Comunicación de Datos y que compartió para esta guía. Ante cualquier diferencia, valen la cátedra y las lecciones de la guía. ¡Gracias, Malena!</p>
+      <section class="practica"><ul>${APUNTES.map(([h, t, d, peso]) => `<li><a href="${h}" target="_blank" rel="noopener">${icono('apuntes', 22)}<span><b>${t}</b>${d} PDF, ${peso}.</span></a></li>`).join('')}</ul></section>
+    </article>`;
 }
