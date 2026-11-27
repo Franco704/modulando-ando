@@ -12,6 +12,6 @@ export const OTRAS_GUIAS = [
     ['Diseñando Ando', 'Diseño de Sistemas de Información: UML, GRASP, GoF', 'disenando-ando'],
     ['Iterando Ando', 'Matemática Superior: Laplace, métodos numéricos, Fourier', 'iterando-ando'],
     ['Probando Ando', 'Probabilidad y Estadística: Bayes, distribuciones, intervalos, tests', 'probando-ando'],
-    ['Economizar', 'Economía: micro y macro con gráficas', 'economizar'],
+    ['Economizando Ando', 'Economía: micro y macro con gráficas', 'economizando-ando'],
   ] },
 ];
