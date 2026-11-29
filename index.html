@@ -31,25 +31,49 @@
     .ir-hub:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     @media (max-width: 767px) { .ir-hub { padding: 0; } .ir-hub span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
   </style>
-  <!-- GoatCounter: una visita por ruta (#/...) y pestaña, sin contar recargas; un evento "usuario-nuevo" por dispositivo y guía. -->
+  <!-- GoatCounter (7null8): visitas por ruta sin contar recargas, usuarios nuevos por dispositivo,
+       eventos de estudio (gcEvento), errores de JS y clics hacia otras guías. -->
   <script>
-    window.goatcounter = { no_onload: true };
-    window.gcContar = function () {
-      var gc = window.goatcounter;
-      if (!gc.count) return;
-      var ruta = location.pathname + (location.hash === '#/' ? '' : location.hash);
-      try {
-        if (sessionStorage.getItem('gc-ultima') === ruta) return; // F5, autoactualización o redirección a #/: no es visita nueva
-        sessionStorage.setItem('gc-ultima', ruta);
-        var clave = 'gc-dispositivo:' + location.pathname;
-        if (!localStorage.getItem(clave)) {
-          gc.count({ path: 'usuario-nuevo' + location.pathname, title: 'Usuario nuevo', event: true });
-          localStorage.setItem(clave, '1');
-        }
-      } catch (e) {}
-      gc.count({ path: ruta });
-    };
-    addEventListener('hashchange', window.gcContar);
+    (function () {
+      var guia = location.pathname, cola = [];
+      function enviar(v) { var gc = window.goatcounter; gc.count ? gc.count(v) : cola.push(v); }
+      function unaVez(k) { try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) {} return true; }
+      window.goatcounter = { no_onload: true };
+      // Una vez por pestaña: así una recarga o un doble clic no duplican, y no se gasta cuota.
+      window.gcEvento = function (tipo, detalle) {
+        var path = tipo + guia + (detalle || '');
+        if (unaVez('gc-ev:' + path)) enviar({ path: path, title: tipo, event: true });
+      };
+      window.gcContar = function () {
+        var gc = window.goatcounter;
+        if (!gc.count) return;
+        while (cola.length) gc.count(cola.shift());
+        var ruta = guia + (location.hash === '#/' ? '' : location.hash);
+        try {
+          if (sessionStorage.getItem('gc-ultima') === ruta) return; // F5, autoactualización o redirección a #/: no es visita nueva
+          sessionStorage.setItem('gc-ultima', ruta);
+          var clave = 'gc-dispositivo:' + guia;
+          if (!localStorage.getItem(clave)) {
+            gc.count({ path: 'usuario-nuevo' + guia, title: 'Usuario nuevo', event: true });
+            localStorage.setItem(clave, '1');
+          }
+        } catch (e) {}
+        gc.count({ path: ruta });
+      };
+      addEventListener('hashchange', window.gcContar);
+      addEventListener('error', function (e) {
+        if (e.message) gcEvento('error', (e.message + ' @ ' + String(e.filename).split('/').pop() + ':' + e.lineno).slice(0, 150));
+      });
+      addEventListener('unhandledrejection', function (e) {
+        gcEvento('error', ('promesa: ' + ((e.reason && e.reason.message) || e.reason)).slice(0, 150));
+      });
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || !/\.github\.io$/.test(a.hostname)) return;
+        if (a.host === location.host && a.pathname.split('/')[1] === guia.split('/')[1]) return; // link interno
+        gcEvento('salida', '→' + a.hostname + a.pathname);
+      });
+    })();
   </script>
   <script data-goatcounter="https://7null8.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcContar()"></script>
 </head>
