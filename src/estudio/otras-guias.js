@@ -13,5 +13,7 @@ export const OTRAS_GUIAS = [
     ['Iterando Ando', 'Matemática Superior: Laplace, métodos numéricos, Fourier', 'iterando-ando'],
     ['Probando Ando', 'Probabilidad y Estadística: Bayes, distribuciones, intervalos, tests', 'probando-ando'],
     ['Economizando Ando', 'Economía: micro y macro con gráficas', 'economizando-ando'],
+  ] },  { anio: '4.º año', guias: [
+    ['Legislando Ando', 'Legislación: derecho civil, sociedades, trabajo y ejercicio profesional', 'legislando-ando'],
   ] },
 ];
