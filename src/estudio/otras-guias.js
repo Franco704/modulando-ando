@@ -2,7 +2,7 @@
 export const OTRAS_GUIAS = [
   { anio: '1.er año', guias: [
     ['Proyectando Ando', 'Álgebra y Geometría Analítica: matrices, vectores, recta y plano, cónicas', 'proyectando-ando'],
-    ['Programando Ando', 'Algoritmos y Estructuras de Datos: Python y C, diagramas de flujo, vectores, archivos', 'programando-ando'],
+    ['Depurando Ando', 'Algoritmos y Estructuras de Datos: Python y C, diagramas de flujo, vectores, archivos', 'depurando-ando'],
   ] },
   { anio: '2.º año', guias: [
     ['Integrando Ando', 'Análisis Matemático II: límites, derivadas e integrales múltiples, en 3D', 'integrando-ando'],
